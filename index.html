@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shashank Tiwari Portfolio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  color: #222;
+  background: #ffffff;
+}
+
+    header {
+  border-bottom: 1px solid #eaeaea;
+  padding: 20px 40px;
+  position: sticky;
+  top: 0;
+  background: #1f1f1f;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+    nav a {
+  margin-right: 20px;
+  text-decoration: none;
+  color: #f5f5f5;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  color: #d0d0d0;
+}
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 16px;
+    }
+
+    .profile-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-photo {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      border: 2px solid #eee;
+    }
+
+    .signature-photo {
+      width: 260px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #eee;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .card {
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+    .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+  border-color: #d9d9d9;
+}
+
+    .project-image {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .uniform-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .uniform-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .achievement-item {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      transition: 0.3s ease;
+    }
+
+    .achievement-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .contact-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .contact-icons img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    .back-btn {
+      padding: 10px 16px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Work Experience</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main-view">
+
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <h1>Shashank Tiwari</h1>
+
+      <p>
+        Computer Science undergraduate at VIT Vellore (Data Science) (2025–2029),
+        with an interest in building data-driven and intelligent systems.
+      </p>
+
+      <p>
+        Currently exploring machine learning, computer vision, and predictive modelling,
+        with hands-on experience in developing an object detection system (YOLOv5-based)
+        and working on an ensemble-based climate prediction model.
+      </p>
+
+      <p>
+        Skilled in Python, C, C++, DSA, OOP, and frontend development.
+      </p>
+    </div>
+
+    <div class="profile-block">
+      <img class="profile-photo" src="profile.png" alt="Shashank">
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card" onclick="openProjectPage('federated')">
+      <h3>Federated Learning Intrusion Detection System</h3>
+    </div>
+
+    <div class="card" onclick="openProjectPage('yolo')">
+      <h3>Object Detection (YOLOv5)</h3>
+    </div>
+
+    <div class="card" onclick="openProjectPage('climate')">
+      <h3>Climate Prediction Model</h3>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Work Experience</h2>
+    <div class="card" style="cursor: default;">
+      <ul class="uniform-list">
+        <li>Junior Core Member – CodeChef VIT</li>
+        <li>DEVSOC’26 – Core, Sponsorship, Finance & Outreach Team</li>
+        <li>Head Boy – School Leadership Council</li>
+        <li>Member – Debate Club</li>
+        <li>Participant – Model United Nations</li>
+        <li>Football Team Captain</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <div class="achievement-grid">
+      <div class="achievement-item">Spelling Bee – Medal of Excellence</div>
+      <div class="achievement-item">IMO – District Rank 2, School Rank 1 (2)</div>
+      <div class="achievement-item">NSO – Medal of Distinct Performance</div>
+      <div class="achievement-item">Junior Science Expo Gujarat – Runner Up</div>
+      <div class="achievement-item">Bright Debate Meet – Winner</div>
+      <div class="achievement-item">PNB Junior Badminton Championship – Runner Up</div>
+      <div class="achievement-item">KK Vithani Football Cup – 2 Wins, 1 Runner Up</div>
+      <div class="achievement-item">Natak Kala – State Level Drama – 3rd Position</div>
+    </div>
+  </section>
+
+  <section id="hobbies">
+    <h2>Hobbies & Interests</h2>
+    <div class="card" style="cursor: default;">
+      <ul>
+  <li>Reading books — Science Fiction</li>
+  <li>Favorite book: Dune</li>
+  <li>Listening to music</li>
+  <li>Playing piano</li>
+  <li>Playing badminton</li>
+  <li>Swimming</li>
+  <li>World Politics</li>
+  <li>Exploring Technology & Emerging Tech Trends</li>
+</ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card" style="cursor: default;">
+      <p>Email: shashanktiwariofc10@gmail.com</p>
+
+      <div class="contact-icons">
+        <a href="https://www.linkedin.com/in/shashank1310" target="_blank">
+          <img src="linkedin.png" alt="LinkedIn">
+        </a>
+
+        <a href="https://github.com/shashified" target="_blank">
+          <img src="github.png" alt="GitHub">
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<main id="project-view" style="display:none;">
+  <button class="back-btn" onclick="goBackHome()">← Back to Projects</button>
+
+  <section>
+    <h1 id="project-title-view"></h1>
+    <div class="card" style="cursor: default;">
+      <div id="project-body-view"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Shashank Tiwari</p>
+</footer>
+
+<script>
+function openProjectPage(project) {
+  let title = "";
+  let content = "";
+
+  if (project === "federated") {
+    title = "Federated Learning Intrusion Detection System";
+
+      content = `
+        <h2>GitHub Repository</h2>
+        <p>
+          <a href="https://github.com/shashified/dynamic-privacy-federated-ids" target="_blank">
+            github.com/shashified/dynamic-privacy-federated-ids
+          </a>
+        </p>
+
+        <h2>Project Objective</h2>
+        <p>
+          The objective of this project is to develop a privacy-aware Intrusion Detection System (IDS)
+          using Federated Learning (FL) and Differential Privacy (DP).
+        </p>
+
+        <p>
+          The primary goal is to detect malicious or abnormal network activities while ensuring that
+          sensitive data is not shared across different entities.
+        </p>
+
+        <p>
+          In traditional centralized systems, data from multiple sources is collected at a single server,
+          which creates privacy and security risks.
+        </p>
+
+        <p>
+          To overcome this, our project uses federated learning, where multiple clients train the model
+          locally on their own data and only share model updates with a central server.
+        </p>
+
+        <p>
+          To further protect information, differential privacy is applied by adding controlled noise
+          to the training process.
+        </p>
+
+        <p>
+          A key novelty of the project is the dynamic adjustment of the privacy parameter (ε)
+          based on attack intensity, enabling a better balance between privacy and detection accuracy.
+        </p>
+
+        <h2>Working</h2>
+        <p>
+          The system involves local training at multiple clients, aggregation of updates using
+          federated averaging, and adaptive privacy control in every training round.
+        </p>
+
+        <p>
+          This approach is highly applicable in healthcare, where hospitals and diagnostic centers
+          can collaboratively train disease prediction or anomaly detection models without sharing
+          patient records.
+        </p>
+
+        <p>
+          During outbreak scenarios, the system can prioritize accuracy, while in normal conditions
+          it can strengthen privacy.
+        </p>
+
+        <h2>GitHub</h2>
+        <p>
+          <a href="https://github.com/shashified/dynamic-privacy-federated-ids" target="_blank">
+            Open Project Repository
+          </a>
+        </p>
+
+        <h2>Results & Visualizations</h2>
+
+        <img class="project-image" src="dashboard.png" alt="dashboard">
+        <img class="project-image" src="eps_trajectory.png" alt="epsilon trajectory">
+        <img class="project-image" src="f1_vs_time.png" alt="f1 graph">
+        <img class="project-image" src="pareto.png" alt="pareto graph">
+      `;
+    }
+
+  else if (project === "yolo") {
+    title = "Object Detection (YOLOv5)";
+  content = `
+    <h2>Project Overview</h2>
+
+    <p>
+      This project is based on a YOLOv5-powered real-time object detection
+      system designed for intelligent traffic and smart infrastructure applications.
+      The primary objective is to detect and classify vehicles, objects,
+      and emergency units in real time with high speed and accuracy.
+    </p>
+
+    <p>
+      A major application of this system is its integration with IoT-enabled
+      traffic management networks. By combining computer vision with IoT sensors
+      and smart traffic signals, the system can recognize medical emergency
+      vehicles such as ambulances, fire trucks, and police vehicles.
+    </p>
+
+    <p>
+      Once detected, the traffic system can automatically trigger signal control
+      logic to break down congestion, clear traffic routes, and provide a
+      priority lane for faster emergency response.
+    </p>
+
+    <p>
+      Beyond traffic use cases, this model can be extended to military
+      surveillance systems for real-time object and threat detection in
+      restricted zones.
+    </p>
+
+    <p>
+      In healthcare diagnostics, similar object detection pipelines can also
+      be adapted for medical imaging workflows such as identifying anomalies
+      in scans, assisting with automated diagnostic support, and enabling
+      rapid triage systems.
+    </p>
+
+    <p>
+      This makes the project highly scalable across smart city, healthcare,
+      and defense applications.
+    </p>
+  `;
+}
+
+  else if (project === "climate") {
+    title = "Climate Prediction Model";
+  content = `
+    <h2>Project Overview</h2>
+
+    <p>
+      This project focuses on improving the accuracy of weather and climate
+      predictions by correcting the bias present in large-scale global climate datasets
+      using local environmental observations.
+    </p>
+
+    <p>
+      Traditional global weather models often provide broad forecasts, but they may
+      not accurately capture the microclimatic conditions of a specific city or region.
+      To overcome this, the system collects local parameters such as temperature,
+      humidity, pressure, and climate-specific regional measurements.
+    </p>
+
+    <p>
+      These local observations are then compared against global forecast data to
+      identify systematic deviations and prediction bias.
+      Using this difference, the model learns a correction layer that adjusts
+      global predictions to better match local conditions.
+    </p>
+
+    <p>
+      The workflow uses an ensemble-based machine learning approach where multiple
+      models are trained on historical weather trends and local sensor readings.
+      The outputs of these models are combined to generate a more robust and
+      accurate prediction.
+    </p>
+
+    <p>
+      By continuously learning from updated local climate, humidity, and temperature
+      patterns, the system significantly improves localized forecasting accuracy
+      compared to raw global model outputs.
+    </p>
+
+    <p>
+      This makes the model especially useful for region-specific agriculture,
+      disaster preparedness, and urban climate monitoring applications.
+    </p>
+  `;
+}
+
+  document.getElementById("main-view").style.display = "none";
+  document.getElementById("project-view").style.display = "block";
+  document.getElementById("project-title-view").innerText = title;
+  document.getElementById("project-body-view").innerHTML = content;
+}
+
+function goBackHome() {
+  document.getElementById("project-view").style.display = "none";
+  document.getElementById("main-view").style.display = "block";
+}
+</script>
+
+</body>
+</html>
