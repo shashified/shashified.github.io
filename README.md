@@ -1,1 +1,1 @@
-acccess the portfolio on <a href="shashified.github.io"> CLick Me </a>
+acccess the portfolio on <a href="shashified.github.io" target="_blank"> Click Me </a>
