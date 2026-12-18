@@ -56,11 +56,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .nav ul a{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;position:relative;padding:4px 0}
 .nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1);transform-origin:left}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--olive);transform-origin:left;transform:scaleX(0)}
-@supports (animation-timeline: scroll()){
-  .progress{animation:grow linear both;animation-timeline:scroll(root)}
-  @keyframes grow{to{transform:scaleX(1)}}
-}
 
 /* ---------- Profile header (banner + avatar) ---------- */
 .profile{padding-top:22px}
@@ -366,7 +361,6 @@ body.locked{overflow:hidden}
       </ul>
     </nav>
   </div>
-  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
