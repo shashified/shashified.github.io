@@ -226,18 +226,29 @@ section{padding:clamp(70px,10vw,140px) 0}
 #projects .btn.primary{border-color:var(--red)}
 
 .plist{margin-top:clamp(70px,9vw,120px);border-top:2px solid var(--paper)}
+
+.plist{position:relative;z-index:2}
 .prow{display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(26px,3.4vw,44px) 0;border-bottom:2px solid var(--paper);cursor:pointer;position:relative;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:center;color:inherit;font:inherit}
-.prow .t{font-family:var(--display);font-size:clamp(2.6rem,7.6vw,7.4rem);line-height:.9;text-transform:uppercase;transition:transform .55s var(--ease),color .3s,letter-spacing .55s var(--ease)}
+.prow .t{font-family:var(--display);font-size:clamp(2.6rem,7.6vw,7.4rem);line-height:.92;text-transform:uppercase;display:flex;align-items:flex-start;justify-content:center}
+/* rolling title: the line slides up and a red copy rolls in from below */
+.roll{display:block;overflow:hidden;position:relative;padding-top:.04em}
+.roll .in{display:block;position:relative;transition:transform .7s var(--ease)}
+.roll .in::after{content:attr(data-text);position:absolute;left:0;right:0;top:100%;padding-top:.04em;color:var(--paper)}
+.prow:hover .roll .in,.prow:focus-visible .roll .in{transform:translateY(-100%)}
 .prow .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:.75;transition:opacity .3s}
-.prow:hover .t,.prow:focus-visible .t{color:var(--red);letter-spacing:.01em}
 .prow:hover .meta{opacity:1}
 .prow::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .prow:hover::after{transform:scaleX(1)}
-#projects .tag{border-color:rgba(236,229,211,.6)}
-.preview{position:fixed;left:0;top:0;width:320px;aspect-ratio:4/3;pointer-events:none;z-index:40;border:2px solid var(--paper);background:var(--paper-2);overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(-3deg);transition:opacity .3s,transform .45s var(--ease)}
-.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
-.preview img{width:100%;height:100%;object-fit:cover}
-.preview .ph{width:100%;height:100%;display:grid;place-items:center;font-family:var(--display);font-size:42px;color:var(--paper);background:var(--olive);text-transform:uppercase;text-align:center;line-height:.95;padding:20px}
+#projects .tag{border-color:rgba(236,229,211,.6);background:rgba(30,33,22,.35)}
+
+/* floating preview: sits BEHIND the titles, tilts with mouse speed */
+.preview{position:fixed;left:0;top:0;width:clamp(320px,34vw,560px);aspect-ratio:4/3;pointer-events:none;z-index:1;will-change:transform}
+.preview .card{position:absolute;inset:0;overflow:hidden;clip-path:inset(50% 50% 50% 50%);transition:clip-path .7s var(--ease),filter .5s;filter:brightness(.62) saturate(.9);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.preview.on .card{clip-path:inset(0 0 0 0)}
+.preview .card > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .45s,transform 1s var(--ease)}
+.preview .card > .cur{opacity:1;transform:scale(1)}
+.preview .ph{display:grid;place-items:center;font-family:var(--display);font-size:clamp(34px,4vw,64px);color:var(--paper);text-transform:uppercase;text-align:center;line-height:.95;padding:28px;background:repeating-linear-gradient(0deg,rgba(236,229,211,.08) 0 2px,transparent 2px 14px),var(--olive)}
+.preview .ph.r{background:repeating-linear-gradient(90deg,rgba(236,229,211,.12) 0 2px,transparent 2px 18px),var(--red)}
 
 /* ---------- Achievements ---------- */
 .ach{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(36px,5vw,60px);border:2px solid var(--ink)}
@@ -560,21 +571,21 @@ body.locked{overflow:hidden}
 
     <div class="plist">
       <button class="prow" data-open="federated" data-img="dashboard.png">
-        <span class="t"><sup>02</sup>Federated intrusion detection</span>
+        <span class="t"><sup>02</sup><span class="roll"><span class="in" data-text="Federated intrusion detection">Federated intrusion detection</span></span></span>
         <span class="meta"><span class="tag">Under review</span><span class="tag">Federated learning</span><span class="tag">Differential privacy</span></span>
       </button>
-      <button class="prow" data-open="yolo" data-ph="YOLOv5 + IoT traffic">
-        <span class="t"><sup>03</sup>Smart traffic vision</span>
+      <button class="prow" data-open="yolo" data-ph="YOLOv5 + IoT traffic" data-red="1">
+        <span class="t"><sup>03</sup><span class="roll"><span class="in" data-text="Smart traffic vision">Smart traffic vision</span></span></span>
         <span class="meta"><span class="tag">Under review</span><span class="tag">YOLOv5</span><span class="tag">IoT</span></span>
       </button>
       <button class="prow" data-open="climate" data-ph="Local bias correction">
-        <span class="t"><sup>04</sup>Climate prediction</span>
+        <span class="t"><sup>04</sup><span class="roll"><span class="in" data-text="Climate prediction">Climate prediction</span></span></span>
         <span class="meta"><span class="tag">Ensemble ML</span><span class="tag">Forecasting</span></span>
       </button>
     </div>
   </div>
+  <div class="preview" aria-hidden="true"><div class="card"></div></div>
 </section>
-<div class="preview" aria-hidden="true"></div>
 
 <!-- ============ ACHIEVEMENTS ============ -->
 <section id="achievements">
@@ -753,19 +764,41 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{
 }),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
 
-/* ---------- Hover preview on project rows ---------- */
-const pv=document.querySelector('.preview');
-if(matchMedia('(hover:hover)').matches){
-  let tx=0,ty=0,cx=0,cy=0,raf;
-  const loop=()=>{cx+=(tx-cx)*.18; cy+=(ty-cy)*.18; pv.style.left=cx+'px'; pv.style.top=cy+'px'; raf=requestAnimationFrame(loop)};
-  document.querySelectorAll('.prow').forEach(r=>{
+/* ---------- Floating preview behind project titles ---------- */
+const pv=document.querySelector('.preview'), pcard=pv.querySelector('.card');
+if(matchMedia('(hover:hover)').matches && !reduce){
+  let tx=0,ty=0,x=0,y=0,lastX=0,rot=0,tilt=0,raf=null,active=false;
+  const cache={};
+  function slide(r){
+    const k=r.dataset.open;
+    if(!cache[k]){
+      let el;
+      if(r.dataset.img){el=new Image();el.src=r.dataset.img;el.alt=''}
+      else{el=document.createElement('div');el.className='ph'+(r.dataset.red?' r':'')}
+      pcard.appendChild(el); cache[k]=el;
+    }
+    pcard.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
+    requestAnimationFrame(()=>cache[k].classList.add('cur'));
+  }
+  function loop(){
+    x+=(tx-x)*.12; y+=(ty-y)*.12;
+    const v=tx-lastX; lastX=tx;
+    const target=tilt+Math.max(-16,Math.min(16,v*.35));
+    rot+=(target-rot)*.1;
+    pv.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg)`;
+    if(active||Math.abs(tx-x)>.5||Math.abs(rot-tilt)>.1) raf=requestAnimationFrame(loop); else raf=null;
+  }
+  const kick=()=>{if(!raf) raf=requestAnimationFrame(loop)};
+  document.querySelectorAll('.prow').forEach((r,i)=>{
     r.addEventListener('mouseenter',e=>{
-      pv.innerHTML=r.dataset.img?`<img src="${r.dataset.img}" alt="">`:`<div class="ph">${r.dataset.ph}</div>`;
-      cx=tx=e.clientX+190; cy=ty=e.clientY; pv.classList.add('on'); cancelAnimationFrame(raf); loop();
+      if(!active){x=tx=lastX=e.clientX; y=ty=e.clientY}
+      active=true; tilt=[-5,4,-3][i%3];
+      slide(r); pv.classList.add('on'); kick();
     });
-    r.addEventListener('mousemove',e=>{tx=e.clientX+190; ty=e.clientY});
-    r.addEventListener('mouseleave',()=>{pv.classList.remove('on'); setTimeout(()=>cancelAnimationFrame(raf),400)});
+    r.addEventListener('mousemove',e=>{tx=e.clientX; ty=e.clientY; kick()});
   });
+  document.querySelector('.plist').addEventListener('mouseleave',()=>{active=false; pv.classList.remove('on')});
+  addEventListener('scroll',()=>{if(active){active=false;pv.classList.remove('on')}},{passive:true});
 }
 
 /* ---------- Detail panel ---------- */
